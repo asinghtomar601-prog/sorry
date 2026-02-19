@@ -3,78 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sorry Diksha ❤️</title>
+<title>Sigma Mode 😈</title>
 
 <style>
 
 body{
 margin:0;
-font-family:Arial, sans-serif;
-background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
-min-height:100vh;
+background:#050505;
+color:#e6e6e6;
+font-family:monospace;
 display:flex;
 justify-content:center;
 align-items:center;
+height:100vh;
 text-align:center;
-color:white;
 overflow:hidden;
 }
 
+/* MAIN CARD */
 .card{
-background:rgba(255,255,255,0.15);
+background:#0b0b0b;
 padding:28px;
-border-radius:20px;
-backdrop-filter:blur(12px);
+border-radius:10px;
+box-shadow:0 0 25px rgba(255,0,0,0.25);
 width:90%;
 max-width:520px;
-animation:fadeIn 1s ease;
+z-index:2;
 }
 
-@keyframes fadeIn{
-from{opacity:0;transform:translateY(30px);}
-to{opacity:1;transform:translateY(0);}
+.title{
+color:#ff2e2e;
+font-size:26px;
+margin-bottom:12px;
+animation:glitch 1s infinite;
 }
 
-h2{margin-top:0;}
+@keyframes glitch{
+0%{text-shadow:2px 0 red,-2px 0 blue;}
+50%{text-shadow:-2px 0 red,2px 0 blue;}
+100%{text-shadow:2px 0 red,-2px 0 blue;}
+}
 
 button{
-padding:14px 18px;
-margin:10px;
+margin-top:18px;
+padding:12px 18px;
 border:none;
-border-radius:25px;
+background:#111;
+color:#ff4d4d;
 cursor:pointer;
 font-weight:bold;
-font-size:15px;
-transition:.2s;
 }
 
-#yesBtn{
-background:white;
-color:#ff4d6d;
-}
-
-#noBtn{
-background:#ff4d6d;
+button:hover{
+background:#ff2e2e;
 color:white;
-position:relative;
 }
 
-#finalMsg{
-display:none;
-font-size:22px;
-margin-top:18px;
-animation:fadeIn 1s ease;
-}
-
+/* FLOATING EMOJIS */
 .float{
 position:absolute;
-pointer-events:none;
-animation:floatUp linear forwards;
+animation:rise linear forwards;
+z-index:1;
 }
 
-@keyframes floatUp{
+@keyframes rise{
 from{transform:translateY(0);opacity:1;}
 to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* SKELETON */
+#skeleton{
+position:absolute;
+bottom:20px;
+left:10%;
+font-size:70px;
+animation:skeletonMove 6s infinite ease-in-out;
+cursor:pointer;
+z-index:1;
+}
+
+@keyframes skeletonMove{
+0%{transform:translateX(0);}
+50%{transform:translateX(40vw);}
+100%{transform:translateX(0);}
+}
+
+/* FLYING KISS */
+.kiss{
+position:absolute;
+font-size:26px;
+animation:flyKiss 2s linear forwards;
+}
+
+@keyframes flyKiss{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-200px);opacity:0;}
+}
+
+#final{
+display:none;
+margin-top:15px;
+color:#ff4d4d;
 }
 
 </style>
@@ -82,102 +111,70 @@ to{transform:translateY(-120vh);opacity:0;}
 
 <body>
 
+<!-- MOVING SKELETON -->
+<div id="skeleton">💀</div>
+
 <div class="card">
 
-<h2>Diksha… ❤️</h2>
+<div class="title">DIKSHA 👁️</div>
 
 <p>
-Kal raat tum bhang ke nashe mein thi… aur honestly mujhe subah sabse pehle tumse poochna chahiye tha. I’m really sorry.<br><br>
-Babes samjho na… main kal 4:30 am tak jaag raha tha, isliye aaj thoda late ho gaya aur start mein text karna reh gaya.<br><br>
-Phir laga message nahi… call karna better hoga.<br>
-Sorry yaar 🤍
+Gussa ho? 😈<br><br>
+Par honestly… meri galti nahi thi.<br>
+4:30 am tak jaag raha tha… sigma schedule hota hai.<br><br>
+Message nahi kiya toh kya hua?<br>
+Kabhi kabhi villain bhi busy hota hai. 🩸
 </p>
 
-<div id="buttons">
-<button id="yesBtn">Accepted Apology 💖</button>
-<button id="noBtn">Not Accepted 😒</button>
-</div>
+<button onclick="start()">Hmm… aur sunna hai?</button>
 
-<div id="finalMsg">
-Chalo sham ko call krta hu… <br><b>– Aditya</b>
+<div id="final">
+Theek hai… thoda sa care karta hu 🙂‍↕️<br>
+Call karunga… maybe.
 </div>
 
 </div>
 
 <script>
 
-const noBtn=document.getElementById("noBtn");
-const yesBtn=document.getElementById("yesBtn");
-const finalMsg=document.getElementById("finalMsg");
-
-let noTexts=[
-"plz mafh kr do… meri maa 😭",
-"sach me sorry yaar 🥺",
-"itna bhi gussa acha nahi 😭",
-"ab toh maan jao na ❤️",
-"last try… pakka sorry 😭"
-];
-
-let index=0;
-
-/* MOBILE FRIENDLY ESCAPE BUTTON */
-noBtn.addEventListener("click",moveButton);
-noBtn.addEventListener("touchstart",moveButton);
-
-function moveButton(){
-
-noBtn.style.position="absolute";
-
-let x=Math.random()*(window.innerWidth-120);
-let y=Math.random()*(window.innerHeight-60);
-
-noBtn.style.left=x+"px";
-noBtn.style.top=y+"px";
-
-if(index<noTexts.length){
-noBtn.innerText=noTexts[index];
-index++;
-}
+function start(){
+document.getElementById("final").style.display="block";
+setInterval(createFloat,200);
 }
 
-/* ACCEPTED CLICK */
-yesBtn.onclick=startLove;
-
-/* CELEBRATION EFFECT */
-function startLove(){
-
-document.getElementById("buttons").style.display="none";
-finalMsg.style.display="block";
-
-/* continuous floating hearts + emojis */
-setInterval(createFloat,140);
-}
-
+/* FLOATING HORROR EMOJIS */
 function createFloat(){
-
-const items=["❤️","💖","💗","💓","💕","😊","🥰","😍"];
+const icons=["💀","🩸","😈","👁️","🔥","🖤"];
 const el=document.createElement("div");
 
-el.classList.add("float");
-
-el.innerHTML=items[Math.floor(Math.random()*items.length)];
-
-let size=Math.random()*28+18;
-el.style.fontSize=size+"px";
+el.className="float";
+el.innerHTML=icons[Math.floor(Math.random()*icons.length)];
 
 el.style.left=Math.random()*100+"vw";
 el.style.bottom="-20px";
-
-el.style.animationDuration=(Math.random()*3+3)+"s";
+el.style.fontSize=(Math.random()*25+18)+"px";
+el.style.animationDuration=(Math.random()*4+3)+"s";
 
 document.body.appendChild(el);
 
-setTimeout(()=>el.remove(),6000);
+setTimeout(()=>el.remove(),7000);
 }
+
+/* SKELETON CLICK → FLYING KISS */
+const skeleton=document.getElementById("skeleton");
+
+skeleton.onclick=()=>{
+const kiss=document.createElement("div");
+kiss.className="kiss";
+kiss.innerHTML="😘";
+kiss.style.left=skeleton.offsetLeft+"px";
+kiss.style.bottom="120px";
+document.body.appendChild(kiss);
+
+setTimeout(()=>kiss.remove(),2000);
+};
 
 </script>
 
 </body>
 </html>
-
-
